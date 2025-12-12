@@ -1,0 +1,177 @@
+--[[
+
+		Gui2Lua™
+		10zOfficial
+		Version 1.0.0
+
+]]
+
+
+-- Instances
+
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local SpeedBox = Instance.new("TextBox")
+local OkButton = Instance.new("TextButton")
+local TextLabel = Instance.new("TextLabel")
+
+-- Properties
+
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+Frame.Parent = ScreenGui
+Frame.BackgroundColor3 = Color3.new(0, 0.101961, 1)
+Frame.BorderColor3 = Color3.new(0, 0, 0)
+Frame.BorderSizePixel = 0
+Frame.Position = UDim2.new(0.264258564, 0, 0.363636374, 0)
+Frame.Size = UDim2.new(0, 391, 0, 233)
+
+SpeedBox.Name = "SpeedBox"
+SpeedBox.Parent = Frame
+SpeedBox.BackgroundColor3 = Color3.new(0.0313726, 0, 1)
+SpeedBox.BorderColor3 = Color3.new(0, 0, 0)
+SpeedBox.BorderSizePixel = 0
+SpeedBox.Size = UDim2.new(0, 200, 0, 115)
+SpeedBox.Font = Enum.Font.LuckiestGuy
+SpeedBox.Text = ""
+SpeedBox.TextColor3 = Color3.new(0, 0, 0)
+SpeedBox.TextSize = 35
+
+OkButton.Name = "OkButton"
+OkButton.Parent = Frame
+OkButton.BackgroundColor3 = Color3.new(0.611765, 1, 0.0313726)
+OkButton.BorderColor3 = Color3.new(0, 0, 0)
+OkButton.BorderSizePixel = 0
+OkButton.Position = UDim2.new(0.511508942, 0, 0, 0)
+OkButton.Size = UDim2.new(0, 191, 0, 115)
+OkButton.Font = Enum.Font.Creepster
+OkButton.Text = "Apply"
+OkButton.TextColor3 = Color3.new(0, 0, 0)
+OkButton.TextSize = 40
+
+TextLabel.Parent = Frame
+TextLabel.BackgroundColor3 = Color3.new(0, 0.101961, 1)
+TextLabel.BorderColor3 = Color3.new(0, 0, 0)
+TextLabel.BorderSizePixel = 0
+TextLabel.Position = UDim2.new(0.158567771, 0, 0.738197446, 0)
+TextLabel.Size = UDim2.new(0, 267, 0, 50)
+TextLabel.Font = Enum.Font.SourceSans
+TextLabel.Text = "Made By Kolix"
+TextLabel.TextColor3 = Color3.new(0, 0, 0)
+TextLabel.TextSize = 50
+
+-- Scripts
+
+local function VEUKNG_fake_script() -- Frame.LocalScript 
+	local script = Instance.new('LocalScript', Frame)
+
+	local player = game.Players.LocalPlayer
+	local char = player.Character or player.CharacterAdded:Wait()
+	local humanoid = char:WaitForChild("Humanoid")
+	
+	local frame = script.Parent
+	local speedBox = frame:WaitForChild("SpeedBox")
+	local okButton = frame:WaitForChild("OkButton")
+	
+	-- Apply speed whenever OK is clicked
+	okButton.MouseButton1Click:Connect(function()
+		local speedValue = tonumber(speedBox.Text)
+	
+		if speedValue then
+			humanoid.WalkSpeed = speedValue
+		else
+			warn("Invalid speed entered.")
+		end
+	end)
+	
+	-- Reapply speed after respawn
+	player.CharacterAdded:Connect(function(newChar)
+		humanoid = newChar:WaitForChild("Humanoid")
+	end)
+	
+	
+end
+coroutine.wrap(VEUKNG_fake_script)()
+local function QYMHYPV_fake_script() -- Frame.LocalScript 
+	local script = Instance.new('LocalScript', Frame)
+
+	local frame = script.Parent
+	local UserInputService = game:GetService("UserInputService")
+	local RunService = game:GetService("RunService")
+	
+	local dragging = false
+	local dragInput
+	local dragStart
+	local startPos
+	
+	local function update(input)
+		if dragging then
+			local delta = input.Position - dragStart
+			frame.Position = UDim2.new(
+				startPos.X.Scale, startPos.X.Offset + delta.X,
+				startPos.Y.Scale, startPos.Y.Offset + delta.Y
+			)
+		end
+	end
+	
+	frame.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = true
+			dragStart = input.Position
+			startPos = frame.Position
+	
+			input.Changed:Connect(function()
+				if input.UserInputState == Enum.UserInputState.End then
+					dragging = false
+				end
+			end)
+		end
+	end)
+	
+	frame.InputChanged:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+			dragInput = input
+		end
+	end)
+	
+	RunService.RenderStepped:Connect(function()
+		if dragging and dragInput then
+			update(dragInput)
+		end
+	end)
+	
+	
+	
+end
+coroutine.wrap(QYMHYPV_fake_script)()
+local function MAVB_fake_script() -- Frame.LocalScript 
+	local script = Instance.new('LocalScript', Frame)
+
+	local player = game.Players.LocalPlayer
+	local char = player.Character or player.CharacterAdded:Wait()
+	local humanoid = char:WaitForChild("Humanoid")
+	
+	local frame = script.Parent
+	local speedBox = frame:WaitForChild("SpeedBox")
+	local okButton = frame:WaitForChild("OkButton")
+	
+	-- Apply speed whenever OK is clicked
+	okButton.MouseButton1Click:Connect(function()
+		local speedValue = tonumber(speedBox.Text)
+	
+		if speedValue then
+			humanoid.WalkSpeed = speedValue
+		else
+			warn("Invalid speed entered.")
+		end
+	end)
+	
+	-- Reapply speed after respawn
+	player.CharacterAdded:Connect(function(newChar)
+		humanoid = newChar:WaitForChild("Humanoid")
+	end)
+	
+	
+end
+coroutine.wrap(MAVB_fake_script)()
